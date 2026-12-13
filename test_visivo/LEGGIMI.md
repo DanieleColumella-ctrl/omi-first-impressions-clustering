@@ -1,19 +1,39 @@
+# Test visivo: "Di chi ti fideresti di più?"
 
-"Di quale di queste due persone ti fideresti di più?" Mostrare `test_<coppia>_domanda.png`, poi `test_<coppia>_risposta.png`. In tutte le coppie il **Volto A** è del cluster negativo (0) e il **Volto B** del cluster positivo (1). 
+Lo usiamo per aprire la presentazione. Mostriamo due volti, chiediamo al pubblico di quale persona si fiderebbe di più e poi riveliamo a quale gruppo (cluster) appartiene ciascun volto.
 
-| # | coppia (file) | A (cluster 0) | B (cluster 1) | affidabilità A / B | felicità A / B | età* A / B | attrattività A / B |
-|---|---|---|---|---|---|---|---|
-| 1 | `donne` (consigliata) | 515 | 103 | 37 / 69 | 26 / 62 | 26 / 27 | 67 / 66 |
-| 2 | `uomini` | 122 | 810 | 38 / 65 | 24 / 68 | 28 / 29 | 51 / 54 |
-| 3 | `uomini_maturi` | 730 | 839 | 38 / 61 | 38 / 76 | 51 / 52 | 37 / 44 |
-| 4 | `donne_mature` | 513 | 143 | 46 / 75 | 22 / 76 | 45 / 44 | 51 / 53 |
-| 5 | `asiatiche` | 838 | 119 | 57 / 77 | 44 / 69 | 31 / 30 | 67 / 64 |
-| 6 | `ispaniche` | 750 | 27 | 48 / 69 | 23 / 77 | 31 / 36 | 53 / 56 |
-| 7 | `mediorientali` | 548 | 345 | 49 / 64 | 29 / 80 | 43 / 38 | 45 / 50 |
+## Come si usa
+Le coppie 1 e 2 sono quelle che usiamo all'orale; le altre sono di riserva. `tutte_le_coppie.png` le mostra tutte insieme.
 
-*Tutti i valori sono **percepiti** (medie 0-100 dei giudizi). I punteggi completi sono in `punteggi.csv`.
+1. Mostra `coppiaN_domanda.png`: due volti, A e B, senza altre informazioni.
+2. Chiedi: "Di quale di queste due persone ti fideresti di più?" e fai votare per alzata di mano.
+3. Mostra `coppiaN_risposta.png`: sotto ogni volto ci sono il cluster e i punteggi di affidabilità, felicità, estroversione e dominanza.
 
-**Perché questi volti.** Ogni volto è vicino al centroide del proprio cluster K-Means (coppia 1 nel 25% più vicino, le altre nel 35%), quindi è tipico del suo gruppo. Dentro ogni coppia genere, etnia ed età percepiti sono quasi uguali (età entro 6 anni) e l'attrattività differisce di meno di 8 punti. Tra le coppie che rispettano questi vincoli è stata scelta quella con la differenza di affidabilità più grande. La differenza quindi non si spiega con queste caratteristiche: cambia soprattutto l'espressione.
+In ogni coppia il **volto A** viene dal cluster 0 (volti percepiti meno felici e più dominanti) e il **volto B** dal cluster 1 (volti percepiti più felici, estroversi e vigili).
 
-L'affidabilità non era tra le variabili usate per il clustering, eppure il cluster "positivo" è giudicato molto più affidabile. Quasi tutto passa dall'espressione (felicità), come prevede il modello valenza/dominanza di Oosterhof e Todorov.
+## Le coppie
+| coppia | come vengono percepiti | volto A (cluster 0) | volto B (cluster 1) | affidabilità A / B | felicità A / B |
+|---|---|---|---|---|---|
+| 1 | donne, circa 26 anni | 515 | 103 | 37 / 69 | 26 / 62 |
+| 2 | donne, circa 45 anni | 513 | 143 | 46 / 75 | 22 / 76 |
+| 3 | uomini, circa 28 anni | 122 | 810 | 38 / 65 | 24 / 68 |
+| 4 | uomini, circa 51 anni | 730 | 839 | 38 / 61 | 38 / 76 |
+| 5 | donne asiatiche, circa 30 anni | 838 | 119 | 57 / 77 | 44 / 69 |
+| 6 | donne ispaniche, circa 33 anni | 750 | 27 | 48 / 69 | 23 / 77 |
+| 7 | uomini mediorientali, circa 40 anni | 548 | 345 | 49 / 64 | 29 / 80 |
 
+Tutti i valori sono **percepiti**: sono le medie, da 0 a 100, dei giudizi dati dai partecipanti (anche genere, età ed etnia). I punteggi completi sono in `punteggi.csv`.
+
+## Perché proprio questi volti
+- Ogni volto è **tipico del suo gruppo**: è vicino al centro (centroide) del proprio cluster K-Means.
+- Nella stessa coppia i due volti sembrano **simili** per genere, età (al massimo 6 anni di differenza) ed etnia, e sono giudicati **quasi ugualmente attraenti** (meno di 8 punti di differenza).
+- Quindi la differenza di affidabilità non si spiega con queste caratteristiche: a cambiare è soprattutto l'**espressione**.
+
+## Cosa mostra
+L'affidabilità **non** è tra le variabili usate per il clustering, eppure i volti del cluster 1 sono giudicati molto più affidabili. La differenza passa quasi tutta dalla felicità percepita, come prevede il modello valenza-dominanza di Oosterhof e Todorov (2008).
+
+## Rigenerare le immagini
+```
+python genera_test_visivo.py attribute_means.csv <cartella images della repo OMI> <cartella di output>
+```
+Le immagini dei volti vengono dalla cartella `images` della [repository OMI](https://github.com/jcpeterson/omi) (licenza CC BY-NC-SA 4.0).

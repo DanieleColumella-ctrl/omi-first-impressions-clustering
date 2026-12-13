@@ -10,9 +10,11 @@ def font(p, s):
     except Exception: return ImageFont.load_default()
 SZ, PAD = 700, 60
 KEYS = [("trustworthy", "affidabilità"), ("happy", "felicità"), ("outgoing", "estroversione"), ("dominant", "dominanza")]
-PAIRS = [((515, 103), "donne"), ((122, 810), "uomini"), ((730, 839), "uomini_maturi"),
-         ((513, 143), "donne_mature"), ((838, 119), "asiatiche"), ((750, 27), "ispaniche"),
-         ((548, 345), "mediorientali")]
+# (volto A del cluster 0, volto B del cluster 1), descrizione (genere, età ed etnia percepiti)
+PAIRS = [((515, 103), "donne, circa 26 anni"), ((513, 143), "donne, circa 45 anni"),
+         ((122, 810), "uomini, circa 28 anni"), ((730, 839), "uomini, circa 51 anni"),
+         ((838, 119), "donne asiatiche, circa 30 anni"), ((750, 27), "donne ispaniche, circa 33 anni"),
+         ((548, 345), "uomini mediorientali, circa 40 anni")]
 CL = {}
 for (neg, pos), _ in PAIRS: CL[neg] = 0; CL[pos] = 1
 
@@ -33,11 +35,25 @@ def panel(pair, reveal, name):
                 d.text((x + 270 + 3.6 * v + 12, y), f"{v:.0f}", font=font(FB, 34), fill="#12233a")
     g.save(f"{out}/{name}")
 
-for pair, tag in PAIRS:
-    panel(pair, False, f"test_{tag}_domanda.png")
-    panel(pair, True, f"test_{tag}_risposta.png")
-    for s in pair:
-        Image.open(f"{imgdir}/{s}.jpg").save(f"{out}/volto_{s}.jpg")
+for n, (pair, _) in enumerate(PAIRS, 1):
+    panel(pair, False, f"coppia{n}_domanda.png")
+    panel(pair, True, f"coppia{n}_risposta.png")
+
+# panoramica di tutte le coppie
+FW, GAP, M, ROW = 260, 10, 20, 340
+W = 2 * (2 * FW + GAP) + 3 * M + 20
+g = Image.new("RGB", (W, M + ROW * ((len(PAIRS) + 1) // 2) + 20), "white"); d = ImageDraw.Draw(g)
+for n, (pair, desc) in enumerate(PAIRS):
+    x0 = M + (n % 2) * (2 * FW + GAP + M + 20); y0 = M + (n // 2) * ROW
+    d.text((x0, y0), f"{n + 1}. {desc}", font=font(FB, 23), fill="#12233a")
+    for k, s in enumerate(pair):
+        x = x0 + k * (FW + GAP)
+        im = Image.open(f"{imgdir}/{s}.jpg").convert("RGB").resize((FW, FW)).crop((0, 0, FW, 226))
+        g.paste(im, (x, y0 + 32))
+        col = "#20a39e" if CL[s] == 1 else "#e07b6a"
+        d.rectangle([x, y0 + 258, x + FW, y0 + 292], fill=col)
+        d.text((x + 8, y0 + 262), f"id {s}  affidabilità {df.loc[s, 'trustworthy']:.0f}", font=font(F, 21), fill="white")
+g.save(f"{out}/tutte_le_coppie.png")
 
 cols = ["trustworthy", "happy", "outgoing", "alert", "dominant", "attractive", "gender", "age", "white"]
 t = df.loc[[i for p, _ in PAIRS for i in p], cols].round(1)
