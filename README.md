@@ -9,7 +9,7 @@ Si possono raggruppare i volti in base alla prima impressione che suscitano?
 ## Dataset
 **One Million Impressions (OMI)**: Peterson, Uddenberg, Griffiths, Todorov, Suchow (2022), *Deep models of superficial face judgments*, PNAS 119(17). Repository originale: https://github.com/jcpeterson/omi (licenza CC BY-NC-SA 4.0).
 
-- 1.004 volti **sintetici** (generati con StyleGAN2), ~1,3 milioni di giudizi su 34 attributi (scala 0-100).
+- 1.004 volti **sintetici** (generati con StyleGAN2), ~1,3 milioni di giudizi su 34 attributi (scala 0-100) dati da 4.157 partecipanti reclutati su Amazon Mechanical Turk; ogni coppia volto-attributo ha almeno 30 giudizi.
 - Usiamo `attribute_means.csv`: una riga per volto, una colonna per la valutazione media di ogni attributo. Copia in `data/`.
 
 ## Metodo
