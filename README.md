@@ -4,7 +4,7 @@ Progetto per l'esame di **Principi e modelli della percezione**.
 Sofia Cretto (48521A), Daniele Columella (62987A)
 
 ## Domanda
-I volti si raggruppano in profili di impressioni sociali simili?
+Si possono raggruppare i volti in base alla prima impressione che suscitano?
 
 ## Dataset
 **One Million Impressions (OMI)**: Peterson, Uddenberg, Griffiths, Todorov, Suchow (2022), *Deep models of superficial face judgments*, PNAS 119(17). Repository originale: https://github.com/jcpeterson/omi (licenza CC BY-NC-SA 4.0).
