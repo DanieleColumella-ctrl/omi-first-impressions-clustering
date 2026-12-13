@@ -32,8 +32,5 @@ Tutti i valori sono **percepiti**: sono le medie, da 0 a 100, dei giudizi dati d
 ## Cosa mostra
 L'affidabilità **non** è tra le variabili usate per il clustering, eppure i volti del cluster 1 sono giudicati molto più affidabili. La differenza passa quasi tutta dalla felicità percepita, come prevede il modello valenza-dominanza di Oosterhof e Todorov (2008).
 
-## Rigenerare le immagini
-```
-python genera_test_visivo.py attribute_means.csv <cartella images della repo OMI> <cartella di output>
-```
-Le immagini dei volti vengono dalla cartella `images` della [repository OMI](https://github.com/jcpeterson/omi) (licenza CC BY-NC-SA 4.0).
+## Fonte delle immagini
+I volti vengono dalla cartella `images` della [repository OMI](https://github.com/jcpeterson/omi) (licenza CC BY-NC-SA 4.0).

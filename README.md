@@ -37,4 +37,4 @@ jupyter notebook OMI_kmeans.ipynb
 - `OMI_kmeans.ipynb`: tutto il codice.
 - `data/attribute_means.csv`: dati (dalla repository OMI, non modificati).
 - `figures/`: grafici usati nella presentazione.
-- `test_visivo/`: test di apertura della presentazione ("di chi ti fideresti di più?") con coppie di volti dei due cluster; istruzioni in `test_visivo/LEGGIMI.md`, script in `test_visivo/genera_test_visivo.py`.
+- `test_visivo/`: test di apertura della presentazione ("di chi ti fideresti di più?") con coppie di volti dei due cluster; istruzioni in `test_visivo/LEGGIMI.md`.
