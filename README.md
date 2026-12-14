@@ -32,9 +32,3 @@ Si possono raggruppare i volti in base alla prima impressione che suscitano?
 ```bash
 pip install -r requirements.txt
 jupyter notebook OMI_kmeans.ipynb
-```
-## File
-- `OMI_kmeans.ipynb`: tutto il codice.
-- `data/attribute_means.csv`: dati (dalla repository OMI, non modificati).
-- `figures/`: grafici usati nella presentazione.
-- `test_visivo/`: test di apertura della presentazione ("di chi ti fideresti di più?") con coppie di volti dei due cluster; istruzioni in `test_visivo/LEGGIMI.md`.
