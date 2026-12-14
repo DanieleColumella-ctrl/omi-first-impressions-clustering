@@ -1,6 +1,6 @@
 # Le prime impressioni: come percepiamo i volti?
 
-Progetto per l'esame di **Principi e modelli della percezione**.
+**Principi e modelli della percezione**.
 Sofia Cretto (48521A), Daniele Columella (62987A)
 
 ## Domanda
