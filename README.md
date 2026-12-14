@@ -26,7 +26,6 @@ Si possono raggruppare i volti in base alla prima impressione che suscitano?
 ## Risultati principali
 - K = 2 (silhouette 0,363): un gruppo di volti percepiti più felici, estroversi e vigili (587) e uno meno felice e più dominante (417).
 - Soluzione stabile tra inizializzazioni diverse; regge togliendo `happy` o `outgoing` (ARI ≈ 0,83-0,86), ma cambia del tutto usando tutti i 34 attributi (ARI ≈ 0).
-- Il cluster "positivo" è percepito molto più affidabile (66 vs 50), pur senza usare `trustworthy` nel clustering: coerente con il modello valenza-dominanza di Oosterhof e Todorov (2008).
 
 ## Come eseguire
 ```bash
