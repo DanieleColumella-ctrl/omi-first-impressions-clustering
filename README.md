@@ -28,6 +28,5 @@ Si possono raggruppare i volti in base alla prima impressione che suscitano?
 - Soluzione stabile tra inizializzazioni diverse; regge togliendo `happy` o `outgoing` (ARI ≈ 0,83-0,86), ma cambia del tutto usando tutti i 34 attributi (ARI ≈ 0).
 
 ## Come eseguire
-```bash
-pip install -r requirements.txt
-jupyter notebook OMI_kmeans.ipynb
+Il progetto è stato sviluppato utilizzando Python su Google Colab.
+Per visualizzare ed eseguire il codice, aprire il file `OMI_kmeans.ipynb` presente nella repository tramite Google Colab ed eseguire le celle nell'ordine.
