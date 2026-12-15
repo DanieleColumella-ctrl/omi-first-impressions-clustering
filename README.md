@@ -46,10 +46,6 @@ Sono stati selezionati cinque attributi: `happy`, `alert`, `outgoing`, `familiar
 
 Il progetto è stato sviluppato in **Google Colab** con Python. Aprire `OMI_kmeans.ipynb` da GitHub in Colab ed eseguire tutte le celle nell'ordine. È necessaria una connessione Internet per scaricare i dati dal repository originale se il file locale non è disponibile e per recuperare le immagini rappresentative.
 
-## Strumenti
-
-Python, Google Colab, Pandas, NumPy, Matplotlib, Seaborn e Scikit-learn.
-
 ## Uso dell'intelligenza artificiale
 
 L'AI è stata utilizzata come supporto per comprendere e modificare parti del codice, chiarire il significato delle metriche e revisionare le spiegazioni. I suggerimenti sono stati confrontati con le variabili presenti nel notebook e con i risultati ottenuti; le interpretazioni non sono state accettate automaticamente.
