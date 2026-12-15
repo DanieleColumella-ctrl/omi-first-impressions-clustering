@@ -1,32 +1,61 @@
 # Le prime impressioni: come percepiamo i volti?
 
-**Principi e modelli della percezione**.
-Sofia Cretto (48521A), Daniele Columella (62987A)
+Progetto per l'esame di **Principi e Modelli della Percezione**.  
+**Sofia Cretto e Daniele Columella**
 
-## Domanda
-Si possono raggruppare i volti in base alla prima impressione che suscitano?
+## Obiettivo
+
+Analizzare le impressioni sociali suscitate dai volti e verificare se sia possibile raggruppare i volti sulla base di valutazioni percepite simili, utilizzando l'algoritmo non supervisionato **K-Means**.
 
 ## Dataset
-**One Million Impressions (OMI)**: Peterson, Uddenberg, Griffiths, Todorov, Suchow (2022), *Deep models of superficial face judgments*, PNAS 119(17). Repository originale: https://github.com/jcpeterson/omi.
 
-- 1.004 volti **sintetici** (generati con StyleGAN2), ~1,3 milioni di giudizi su 34 attributi (scala 0-100) dati da 4.157 partecipanti reclutati su Amazon Mechanical Turk; ogni coppia volto-attributo ha almeno 30 giudizi.
-- Usiamo `attribute_means.csv`: una riga per volto, una colonna per la valutazione media di ogni attributo. 
+Il progetto utilizza **One Million Impressions (OMI)**, in particolare `attribute_means.csv` del [repository originale](https://github.com/jcpeterson/omi). Il file contiene **1.004 volti sintetici** e **34 attributi** con le valutazioni medie degli osservatori, oltre alla colonna identificativa `stimulus`.
 
-## Metodo
-1. Descrizione del dataset (campioni, variabili, tipi, valori mancanti).
-2. Scelta di 5 impressioni sociali: `happy`, `alert`, `outgoing`, `familiar`, `dominant`.
-3. Distribuzioni e correlazioni.
-4. Standardizzazione (z-score), motivata dalle varianze diverse.
-5. K-Means con K da 2 a 8.
-6. Profilo dei cluster, visualizzazione con PCA.
-7. Stabilità e sensibilità con l'Adjusted Rand Index.
-8. Variabili importanti: test di Mann-Whitney e Random Forest.
-9. Confronto con attributi non usati nel clustering (affidabilità, attrattività, genere ed età percepiti).
+Sono stati selezionati cinque attributi: `happy`, `alert`, `outgoing`, `familiar`, `dominant`.
+
+**Le valutazioni sono impressioni soggettive**, non caratteristiche reali delle persone ritratte. K-Means viene applicato alle valutazioni numeriche, non ai pixel delle immagini.
+
+## Analisi svolte
+
+1. Esplorazione del dataset: dimensioni, dati mancanti, statistiche descrittive.
+2. Distribuzioni delle cinque variabili e matrice delle correlazioni.
+3. Standardizzazione con `StandardScaler` e confronto con dati non standardizzati.
+4. Scelta del numero di cluster tramite **Silhouette Score** per K da 2 a 8.
+5. Applicazione di **K-Means** con K = 2 e confronto dei profili medi dei cluster.
+6. Visualizzazione in due dimensioni mediante **PCA**.
+7. Verifiche di stabilità e sensibilità mediante **Adjusted Rand Index (ARI)**.
+8. Confronto descrittivo delle medie di attributi non usati nel clustering, tra cui `trustworthy`.
+9. Individuazione dei volti più vicini ai centroidi dei cluster.
 
 ## Risultati principali
-- K = 2 (silhouette 0,363): un gruppo di volti percepiti più felici, estroversi e vigili (587) e uno meno felice e più dominante (417).
-- Soluzione stabile tra inizializzazioni diverse; regge togliendo `happy` o `outgoing` (ARI ≈ 0,83-0,86), ma cambia del tutto usando tutti i 34 attributi (ARI ≈ 0).
+
+- **K = 2** presenta il Silhouette Score maggiore tra quelli provati: **0,363**. La separazione è moderata.
+- **Cluster 0:** 417 volti, con punteggi medi inferiori di `happy` e `outgoing` e superiori di `dominant`.
+- **Cluster 1:** 587 volti, con punteggi medi superiori di `happy`, `outgoing` e `alert`.
+- Le prime due componenti PCA spiegano circa **l'80,83% della varianza** dei dati standardizzati: non è una misura di accuratezza.
+- I test ARI descrivono quanto i raggruppamenti coincidono variando inizializzazioni o attributi: la stabilità non dimostra l'esistenza di categorie naturali.
+
+## File principali
+
+- `OMI_kmeans.ipynb` — notebook Python con codice, grafici e risultati.
+- `PP_OMI.pdf` — presentazione del progetto.
+- `data/` — dati utilizzati per l'analisi, se presenti nella repository.
+- `figures/` — grafici e immagini prodotti dal progetto.
 
 ## Come eseguire
-Il progetto è stato sviluppato utilizzando Python su Google Colab.
-Per visualizzare ed eseguire il codice, aprire il file `OMI_kmeans.ipynb` presente nella repository tramite Google Colab ed eseguire le celle nell'ordine.
+
+Il progetto è stato sviluppato in **Google Colab** con Python. Aprire `OMI_kmeans.ipynb` da GitHub in Colab ed eseguire tutte le celle nell'ordine. È necessaria una connessione Internet per scaricare i dati dal repository originale se il file locale non è disponibile e per recuperare le immagini rappresentative.
+
+## Strumenti
+
+Python, Google Colab, Pandas, NumPy, Matplotlib, Seaborn e Scikit-learn.
+
+## Uso dell'intelligenza artificiale
+
+L'AI è stata utilizzata come supporto per comprendere e modificare parti del codice, chiarire il significato delle metriche e revisionare le spiegazioni. I suggerimenti sono stati confrontati con le variabili presenti nel notebook e con i risultati ottenuti; le interpretazioni non sono state accettate automaticamente.
+
+## Limiti
+
+I volti sono sintetici; le valutazioni sono soggettive e possono riflettere stereotipi. Le variabili `happy` e `outgoing` sono fortemente correlate. Le partizioni dipendono dalla selezione degli attributi e **non** definiscono tipi reali di persone.
+
+**Fonte:** Peterson et al. (2022), *Deep models of superficial face judgments*, PNAS. [Dataset OMI su GitHub](https://github.com/jcpeterson/omi).
